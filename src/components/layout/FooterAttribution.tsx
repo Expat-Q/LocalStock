@@ -9,9 +9,9 @@ export function FooterAttribution() {
           future returns). Non-custodial.
         </div>
         <div>
-          Multi-currency &amp; tokenized stock data by{" "}
+          Data provided by{" "}
           <a
-            href="https://www.coingecko.com/en/api"
+            href="https://www.coingecko.com/en/api?utm_source=localstock&utm_medium=referral"
             target="_blank"
             rel="noreferrer"
             className="font-medium text-ochre hover:underline"

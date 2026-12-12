@@ -56,7 +56,15 @@ LocalStock Purchasing Power Statement (/shield)
 
 ---
 
-## Meaningful CoinGecko API Integration
+## Screenshots
+
+| Landing & Value Proposition | Live Multi-Currency Banknote Statement | Self-Hosted Solana Blink (`/blink/NVDAx`) |
+| :---: | :---: | :---: |
+| ![LocalStock Landing](docs/screenshots/01-landing.png) | ![LocalStock Statement](docs/screenshots/02-statement.png) | ![LocalStock Solana Blink](docs/screenshots/03-solana-blink.png) |
+
+---
+
+## How CoinGecko API Is Used
 
 | CoinGecko Endpoint | Purpose in LocalStock |
 |---|---|
@@ -64,7 +72,16 @@ LocalStock Purchasing Power Statement (/shield)
 | `GET /api/v3/coins/{id}/market_chart?vs_currency=usd&days={days}` | Fetches the parallel USD stock curve to separate **equity performance** from **local FX depreciation** |
 | `GET /api/v3/simple/price?ids=usd-coin,solana,{stock}&vs_currencies=usd,{fiat}` | Computes live FX rates (`1 USD = X local currency`) and live share/SOL/local-currency conversion for Jupiter quotes |
 
-*All CoinGecko calls run server-side through Next.js API routes with in-memory TTL caching — API keys never touch the browser.*
+*All CoinGecko calls run server-side through Next.js API routes with in-memory TTL caching — API keys never touch the browser. Data provided by [CoinGecko API](https://www.coingecko.com/en/api?utm_source=localstock&utm_medium=referral).*
+
+---
+
+## How Solana Is Used
+
+1. **Solana Mainnet Tokenized Equities (`xStocks`):** Supports 8 verified Solana SPL tokenized U.S. stocks (`SPYx`, `NVDAx`, `AAPLx`, `TSLAx`, `GOOGLx`, `AMZNx`, `MSFTx`, `METAx`).
+2. **Non-Custodial Two-Way Jupiter Swaps:** Connects Phantom, Solflare, and Backpack via `@solana/wallet-adapter-react` to execute live two-way Buy/Sell swaps on Solana Mainnet via **Jupiter Swap API v1** using `USDC`, `SOL`, or native local-currency stablecoins (**`EURC`**, **`MXNe`**).
+3. **Self-Hosted Solana Actions & Blinks (`/actions.json`, `/api/actions/buy/[symbol]`, `/blink/[symbol]`):** Spec-compliant Solana Action v2.1.3 endpoints let users share 1-click fractional stock purchase links (`$5`, `$25`, `$50`, or custom USDC).
+4. **Server-Side Solana RPC Proxy (`/api/rpc`):** Failover mainnet RPC proxy (`solana-rpc.publicnode.com` + `mainnet-beta`) so wallet balance checks and transaction signing never hit browser `403` blocks.
 
 ---
 
